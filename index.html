@@ -6,13 +6,30 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#0d2233" />
+    <meta name="theme-color" content="#3f9fe0" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="apple-mobile-web-app-title" content="Skimline" />
     <meta name="application-name" content="Skimline" />
     <title>Skimline</title>
+    <meta name="description" content="Skimboard surf on your phone: two fingers are your feet. Watch a shared run, then beat the score." />
+    <!-- link preview (Open Graph / Twitter card). One static image for every link: a per-score image needs a server.
+         The image is rendered from the game by scripts/share-image.ts. Some crawlers only accept an absolute
+         og:image URL: once the host is known, make these two image URLs absolute. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skimline" />
+    <meta property="og:title" content="Skimline — can you beat my run?" />
+    <meta property="og:description" content="Watch the replay, then try to beat the score. Two fingers are your feet." />
+    <meta property="og:image" content="https://paulgrimshaw.github.io/skimline-play/icons/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A skimboarder launching off a wave at sunset, with the Skimline logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skimline — can you beat my run?" />
+    <meta name="twitter:description" content="Watch the replay, then try to beat the score. Two fingers are your feet." />
+    <meta name="twitter:image" content="https://paulgrimshaw.github.io/skimline-play/icons/share.jpg" />
     <link rel="manifest" href="./manifest-qy4ys607.webmanifest" />
-    <link rel="icon" type="image/png" href="./icon-192-ep9k67q2.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon-g4mpb8ac.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32-y81f6mmv.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-2y0h2k0w.png" />
     <style>
       html, body {
@@ -35,21 +52,44 @@
       @media (orientation: portrait) and (pointer: coarse) { #rotate { display: grid; } }
       /* branded boot screen: shown until the first frame is fully ready (main.ts removes it) */
       #boot {
-        position: absolute; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 18px;
-        background: radial-gradient(120% 90% at 70% 75%, #6a3d3a 0%, #23324a 45%, #0d2233 100%);
-        color: #fff; pointer-events: none;
+        position: absolute; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 20px;
+        /* golden hour: blue sky → peach → sun on the horizon → teal sea */
+        background:
+          radial-gradient(60vmax 60vmax at 50% 62%, rgba(255, 250, 225, 0.95) 0%, rgba(255, 214, 140, 0.75) 9%, rgba(255, 170, 110, 0) 45%),
+          linear-gradient(180deg, #3f9fe0 0%, #7fc4ee 22%, #ffd0a6 47%, #ffb169 61.8%, #19a7b4 62%, #1fb6c0 70%, #0e7fa6 100%);
+        color: #fff; pointer-events: none; overflow: hidden;
       }
+      /* sun glitter on the water + two rolling foam lines */
+      #boot::before {
+        content: ""; position: absolute; left: 50%; top: 62%; width: 46vmin; height: 38%; transform: translateX(-50%);
+        background: repeating-linear-gradient(180deg, rgba(255, 244, 214, 0.85) 0 3px, rgba(255, 244, 214, 0) 3px 13px);
+        -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%), radial-gradient(closest-side, #000 30%, transparent);
+        mask-image: radial-gradient(closest-side at 50% 0%, #000 20%, transparent);
+        opacity: 0.8; animation: boot-glint 1.6s linear infinite;
+      }
+      #boot::after {
+        content: ""; position: absolute; left: -10%; right: -10%; bottom: -6%; height: 22%;
+        background:
+          radial-gradient(60% 120% at 30% 100%, rgba(255, 255, 255, 0.95) 0 58%, transparent 60%),
+          radial-gradient(70% 110% at 78% 100%, rgba(255, 255, 255, 0.8) 0 56%, transparent 58%);
+        animation: boot-swash 2.4s ease-in-out infinite alternate;
+      }
+      @keyframes boot-glint { to { background-position: 0 13px; } }
+      @keyframes boot-swash { from { transform: translateY(18%); } to { transform: translateY(0); } }
+      @keyframes boot-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6px) rotate(-2deg); } }
       #boot b {
-        font: italic 900 clamp(34px, 9vh, 72px)/1 system-ui, -apple-system, "Helvetica Neue", sans-serif; letter-spacing: 0.02em;
-        background: linear-gradient(180deg, #ffffff 0%, #bfe6ff 55%, #45b6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-        filter: drop-shadow(0 3px 0 #0f63c4);
+        position: relative; z-index: 1;
+        font: italic 900 clamp(40px, 13vh, 96px)/1 system-ui, -apple-system, "Helvetica Neue", sans-serif; letter-spacing: 0.02em;
+        color: #fff; -webkit-text-stroke: 2px #0f63c4; paint-order: stroke fill;
+        text-shadow: 0 4px 0 #0f63c4, 0 10px 24px rgba(8, 60, 120, 0.45);
+        animation: boot-bob 0.9s ease-in-out infinite alternate;
       }
-      #boot i { display: block; width: min(38vw, 260px); height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18); overflow: hidden; }
-      #boot i::after { content: ""; display: block; height: 100%; width: var(--p, 6%); background: #45b6ff; border-radius: 2px; transition: width 0.2s; }
+      #boot i { position: relative; z-index: 1; display: block; width: min(42vw, 300px); height: 8px; border-radius: 4px; background: rgba(255,255,255,0.45); box-shadow: 0 2px 8px rgba(8, 60, 120, 0.3); overflow: hidden; }
+      #boot i::after { content: ""; display: block; height: 100%; width: var(--p, 6%); background: linear-gradient(90deg, #ff9a3c, #ffd84a); border-radius: 4px; transition: width 0.2s; }
       #fatal { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 60; color: #ffb4a8; font: 12px/1.3 ui-monospace, monospace; white-space: pre-wrap; pointer-events: none; }
     </style>
     
-  <link rel="stylesheet" crossorigin href="./chunk-j6yas3wn.css"><script type="module" crossorigin src="./chunk-tmw3xq9g.js"></script></head>
+  <link rel="stylesheet" crossorigin href="./chunk-9bzjtn1h.css"><script type="module" crossorigin src="./chunk-jpqwb6wz.js"></script></head>
   <body>
     <canvas id="game"></canvas>
     <div id="boot"><b>SKIMLINE</b><i></i></div>

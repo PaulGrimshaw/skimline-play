@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .s { fill: #1583e9; stroke: #1583e9; }
+    @media (prefers-color-scheme: dark) { .s { fill: #6cc6ff; stroke: #6cc6ff; } }
+  </style>
+  <g class="s">
+    <!-- board, nose kicked up mid-carve -->
+    <path stroke-width="1.5" d="M3 55 C18 61 46 53 62 31 C53 42 30 51 3 55 Z" />
+    <!-- legs: deep surf crouch -->
+    <path fill="none" stroke-width="7" d="M28 36 L17 43 L20 52" />
+    <path fill="none" stroke-width="7" d="M28 36 L40 36 L43 46" />
+    <!-- torso leaning into the turn -->
+    <path fill="none" stroke-width="9" d="M28 35 L34 22" />
+    <!-- arms: lead arm reaching down the line, back arm trailing -->
+    <path fill="none" stroke-width="4.6" d="M35 21 L45 24 L54 17" />
+    <path fill="none" stroke-width="4.6" d="M33 21 L22 19 L12 25" />
+    <!-- head with swept hair -->
+    <circle stroke-width="0" cx="39.5" cy="12" r="6" />
+    <path stroke-width="1" d="M34 9 C36 4 43 3 46 8 C42 6 38 7 34 9 Z" />
+  </g>
+</svg>
